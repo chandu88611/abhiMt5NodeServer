@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "es2016",
+    "module": "commonjs",
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "outDir": "./dist", // Output directory for compiled JS
+    "rootDir": "./src",  // Source directory for TS files
+    "emitDecoratorMetadata": true, // Required by TypeORM
+    "experimentalDecorators": true // Required by TypeORM
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules"]
+}
