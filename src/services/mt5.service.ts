@@ -111,6 +111,7 @@ class Mt5Service {
       throw new Error(error.response?.data?.error || "Trade execution failed");
     }
   }
+
   async executeTrade(
     symbol: string,
     volume: number,
@@ -188,6 +189,31 @@ class Mt5Service {
       throw new Error("Failed to fetch all trade logs");
     }
   }
+
+
+    async initTerminal(params: { login: number; password: string; server: string; mt5Path: string }) {
+    try {
+      const r = await axios.post(`${PYTHON_API_URL}/init`, {
+        login: params.login,
+        password: params.password,
+        server: params.server,
+        mt5_path: params.mt5Path,
+      });
+      return r.data; // { status:"ok", account_id: ... }
+    } catch (error: any) {
+      throw new Error(error.response?.data?.error || error.message || "Failed to init terminal");
+    }
+  }
+
+  async shutdownTerminal() {
+    try {
+      const r = await axios.post(`${PYTHON_API_URL}/shutdown`, {});
+      return r.data;
+    } catch (error: any) {
+      throw new Error(error.response?.data?.error || error.message || "Failed to shutdown terminal");
+    }
+  }
+
 }
 
 export default new Mt5Service();

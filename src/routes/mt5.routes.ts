@@ -12,9 +12,7 @@ export class Mt5Routes {
     initializeRoutes():void {
         const mt5Controller: Mt5Controller = new Mt5Controller()
 
-        
         this.router.get('/trades/history', mt5Controller.getTradeHistory.bind(mt5Controller));
-        
         this.router.get('/trades/local', mt5Controller.getAllTradeDetailsFromDB.bind(mt5Controller));
         this.router.get('/trades/local/:id', mt5Controller.getTradeDetailsFromDB.bind(mt5Controller));
 
@@ -27,6 +25,8 @@ export class Mt5Routes {
         this.router.post('/trade', mt5Controller.executeTrade.bind(mt5Controller));
 
         this.router.post('/close_trade', mt5Controller.closePosition.bind(mt5Controller));
+         this.router.post('/terminals/launch', mt5Controller.launchTerminal.bind(mt5Controller));
+  this.router.post('/terminals/shutdown', mt5Controller.shutdownTerminal.bind(mt5Controller));
     }
     getRouter(){
         return this.router;
